@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "fonte": "https://igorguiz.github.io/gestao-contratos-utfpr/data/resumo.json",
-  "fonte_atualizada_em": "2026-11-26T19:43:48.644064+00:00",
-  "importado_em": "2026-11-27T21:29:02+00:00",
+  "fonte_atualizada_em": "2026-11-28T18:18:46.739580+00:00",
+  "importado_em": "2026-11-28T20:23:54+00:00",
   "metodologia": "Valores brutos pagos, com retenções; conciliados no PWA anterior CGU+SEI",
   "notas": [
     {
@@ -528,24 +528,45 @@
       ],
       "valor_ob_centavos": 1557264,
       "valor_dr_centavos": 70652
-    }
-  ],
-  "pendencias": [
+    },
     {
-      "id": "150148152462026DR800102",
-      "resumido": "2026DR800102",
       "empresa": "ARCOLON",
       "cnpj": "82395773000189",
-      "data": "05/11/2026",
-      "mes": "2026-11",
-      "tipo": "DR",
-      "valor_centavos": 71140,
       "contrato": "18/2022",
       "instrumento": "313",
-      "competencia": null,
-      "observacao": "RETENCAO DE 4,37 PCT SOBRE PGTO DO(S) INSTR.(S) DE COBRANCA(S) NUM.(S): 313, CONTRATO Nº: 00018/2022  - 82.395.773/0001-89 - ARCOLON REFRIGERACAO INDUSTRIAL E COMERCIAL LTDA, PROC.(S) NUM.(S): 23064.029408/2022-38, DO(S) FORNECIMENTO(",
-      "especie": "Original",
-      "motivo": "Cobrança sem ordem bancária correspondente"
+      "competencia": "09/2026",
+      "mes_pagamento": "2026-11",
+      "numero_nf": "313",
+      "tipo_fiscal": "NFS-e",
+      "documento_sei": "6029464",
+      "url_sei": "https://sei.utfpr.edu.br/sei/modulos/pesquisa/md_pesq_documento_consulta_externa.php?9LibXMqGnN7gSpLFOOgUQFziRouBJ5VnVL5b7-UrE5StUgDpbmWIM06Vt6wWxB5QA5NBCfWItGp1AfnqcAEgTHojo3PTr7_d3gjzOJbpJ5aLPcpkZCmJVrWi_eLgbLST",
+      "emissao": "02/10/2026",
+      "valor_bruto_centavos": 1627916,
+      "categoria": "Serviços",
+      "classificacao": "Conciliada com PDF público do SEI",
+      "tipo_registro": "nota_fiscal",
+      "nfs_na_cobranca": 1,
+      "documentos": [
+        {
+          "id": "150148152462026DR800102",
+          "resumido": "2026DR800102",
+          "data": "05/11/2026",
+          "tipo": "DR",
+          "valor_centavos": 71140,
+          "contrato_inferido_de_ob": false
+        },
+        {
+          "id": "150148152462026OB003220",
+          "resumido": "2026OB003220",
+          "data": "24/11/2026",
+          "tipo": "OB",
+          "valor_centavos": 1556776,
+          "contrato_inferido_de_ob": false
+        }
+      ],
+      "valor_ob_centavos": 1556776,
+      "valor_dr_centavos": 71140
     }
-  ]
+  ],
+  "pendencias": []
 }

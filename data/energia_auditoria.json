@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T07:59:01Z",
+  "atualizado_em": "2026-12-04T20:01:36Z",
   "documentos": {
     "054481c82efc8e0176d3": {
       "alertas": [],
@@ -29,6 +29,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -105,6 +110,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -177,6 +187,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -253,6 +268,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -325,6 +345,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -491,6 +516,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.02,
@@ -649,6 +679,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -742,6 +777,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -796,6 +836,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -867,6 +912,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.02,
@@ -916,6 +966,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "legada_fora_ponta": {
@@ -972,6 +1027,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -1021,6 +1081,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "legada_fora_ponta": {
@@ -1077,6 +1142,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -1177,6 +1247,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -1254,6 +1329,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -1328,6 +1408,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -1400,6 +1485,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -1497,6 +1587,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.02,
@@ -1574,6 +1669,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -1643,6 +1743,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "valor_centavos": {
           "confianca": "alta",
           "regra": "valor_a_pagar_cabecalho",
@@ -1679,6 +1784,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -1761,6 +1871,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -1838,6 +1953,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -1910,6 +2030,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -2013,6 +2138,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2087,6 +2217,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2159,6 +2294,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -2254,6 +2394,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -2334,6 +2479,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2403,6 +2553,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2457,6 +2612,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -2596,6 +2756,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2712,6 +2877,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2787,6 +2957,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -2887,6 +3062,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -2961,6 +3141,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -3033,6 +3218,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3112,6 +3302,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -3184,6 +3379,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3281,6 +3481,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -3353,6 +3558,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3429,6 +3639,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -3501,6 +3716,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -3555,6 +3775,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3700,6 +3925,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -3772,6 +4002,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3848,6 +4083,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -3920,6 +4160,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -3997,6 +4242,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -4136,6 +4386,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.01,
@@ -4255,6 +4510,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.02,
@@ -4327,6 +4587,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -4424,6 +4689,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -4496,6 +4766,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -4573,6 +4848,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "alta",
           "regra": "medicao_explicita",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -4710,6 +4990,11 @@
           "regra": "zero_inferido_layout",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "legada_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -4759,6 +5044,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "legada_fora_ponta": {
@@ -4831,6 +5121,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "legada_fora_ponta": {
@@ -4908,6 +5203,11 @@
         "energia_injetada_kwh_ponta": {
           "confianca": "media",
           "regra": "zero_inferido_layout",
+          "validado": true
+        },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
           "validado": true
         },
         "te_fora_ponta": {
@@ -5005,6 +5305,11 @@
           "regra": "medicao_explicita",
           "validado": true
         },
+        "itens_fatura": {
+          "confianca": "alta",
+          "regra": "soma_lancamentos_fiscais",
+          "validado": true
+        },
         "te_fora_ponta": {
           "confianca": "alta",
           "diferenca_reais": 0.0,
@@ -5050,6 +5355,6 @@
       "layout": "danf3e"
     }
   },
-  "extrator_versao": "copel-auditavel-8",
+  "extrator_versao": "copel-auditavel-9",
   "schema": 1
 }

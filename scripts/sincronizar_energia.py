@@ -40,7 +40,7 @@ MAX_FILES = 3000
 MAX_PDF_BYTES = 15 * 1024 * 1024
 MAX_XML_BYTES = 3 * 1024 * 1024
 HEADERS = {'X-Requested-With': 'XMLHttpRequest'}
-PARSER_VERSION = 'copel-auditavel-8'
+PARSER_VERSION = 'copel-auditavel-9'
 AUDIT_FILE = DATA / 'energia_auditoria.json'
 
 
@@ -290,6 +290,9 @@ def extract_detailed_bill(pdf_bytes):
         fields['status']='conferencia'
         fields['motivo']='Consumo total medido não identificado ou ambíguo'
     layout='fatura_legada' if 'ENERGIA ELET CONSUMO PTA' in normalize(text) else 'danf3e'
+    from copel_itens import extract_breakdown
+    breakdown=extract_breakdown(pdf_bytes,layout,fields.get('valor_centavos'))
+    fields.update(breakdown)
     rows=extract_billing_rows(pages,layout)
     for period in ('ponta','fora_ponta'):
         key=('legada_' if layout=='fatura_legada' else 'te_')+period
@@ -340,13 +343,18 @@ def extract_detailed_bill(pdf_bytes):
         fields['status']='conferencia'
         fields['motivo']='Leituras de energia injetada divergentes'
     fields['valor_reais']=round(fields['valor_centavos']/100,2) if fields.get('valor_centavos') is not None else None
-    selected=['consumo_kwh','consumo_kwh_ponta','consumo_kwh_fora_ponta',
+    selected=['energia_reativa_indutiva_kvarh','energia_reativa_excedente_fora_ponta_kvarh','energia_reativa_excedente_ponta_kvarh','consumo_kwh','consumo_kwh_ponta','consumo_kwh_fora_ponta',
         'demanda_medida_kw','demanda_contratada_kw','energia_injetada_kwh',
         'energia_injetada_kwh_ponta','energia_injetada_kwh_fora_ponta',
         'tarifa_te_ponta','tarifa_tusd_ponta','tarifa_te_fora_ponta','tarifa_tusd_fora_ponta']
     fields['validacao_campos']={k:('identificado' if fields.get(k) is not None else 'nao_informado_ou_nao_identificado') for k in selected}
     # Atribuições convencionadas e totais calculados NÃO equivalem a medições
     # explicitamente identificadas, mesmo quando numericamente válidas.
+    conciliacao=fields.get('conciliacao_itens_fatura') or {}
+    fields['validacao_campos']['itens_fatura']='conciliado' if conciliacao.get('estado')=='conciliado' else 'conferencia'
+    if conciliacao.get('estado')=='divergente':
+        fields['status']='conferencia'
+        fields['motivo']='Soma dos itens fiscais difere do valor total da fatura'
     if injected['origem_ponta'] == 'zero_inferido_layout':
         fields['validacao_campos']['energia_injetada_kwh_ponta']='inferido_por_layout'
     if injected['origem_total'] == 'soma_postos_com_zero_inferido':
@@ -409,6 +417,11 @@ def parse_pdf_records(pdf_bytes):
             prefix='\n'.join(page.get_text(sort=False)[:1500] for page in doc)
         if 'CMEHFAT0' in prefix or 'Histórico de Faturamento' in prefix:
             records=parse_historical_pdf(pdf_bytes)
+            for rec in records:
+                rec.setdefault('itens_fatura',None)
+                rec.setdefault('conciliacao_itens_fatura',{'estado':'nao_disponivel','diferenca_centavos':None})
+                for key in ('energia_reativa_indutiva_kvarh','energia_reativa_excedente_fora_ponta_kvarh','energia_reativa_excedente_ponta_kvarh'):
+                    rec.setdefault(key,None)
             return records or [{'status':'conferencia','motivo':'Nenhum mês identificado no histórico'}]
         return [extract_detailed_bill(pdf_bytes)]
     except Exception:
@@ -648,6 +661,12 @@ def scan():
             rec_id=file_id if len(records)==1 else stable_id(key,file_id+'|'+str(record.get('competencia'))+'|'+str(index),20)
             audit, updates, warnings = review_document(page_texts,record,key) if page_texts else ({'alertas':['pdf_sem_texto']},{'layout_detectado':'layout_desconhecido'},['pdf_sem_texto'])
             record.update(updates)
+            if record.get('tipo_documento')=='fatura_individual':
+                breakdown_state=(record.get('conciliacao_itens_fatura') or {}).get('estado')
+                audit.setdefault('campos',{})['itens_fatura']={
+                    'regra':'soma_lancamentos_fiscais',
+                    'confianca':'alta' if breakdown_state=='conciliado' else 'baixa',
+                    'validado':breakdown_state=='conciliado'}
             if warnings:
                 record['status'] = 'conferencia'
                 reason = record.get('motivo')

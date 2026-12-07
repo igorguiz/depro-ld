@@ -1,7 +1,7 @@
-/* Gestão de Energia — Dashboard v1.2: faturas, demanda e consumo (janela móvel de 60 meses)
+/* Gestão de Energia — Dashboard v1.3: faturas, demanda, consumo e composição financeira (janela móvel de 60 meses)
  * DEPRO-LD / UTFPR — Sem dependências externas, sem credenciais, sem WebDAV no navegador.
- * Fonte: data/energia.json, preenchido pela sincronização Copel v1.8.2.
- * Integração não invasiva: três gráficos na aba #energy. Sem indicadores-resumo ou tabela.
+ * Fonte: data/energia.json, preenchido pela sincronização Copel v1.9.
+ * Integração não invasiva: gráficos históricos e duas pizzas financeiras na aba #energy. Sem indicadores-resumo ou tabela de 60 meses.
  */
 (() => {
   'use strict';
@@ -25,6 +25,8 @@
   const fmtFullMonth = key => new Date(`${key}-02T12:00:00Z`).toLocaleDateString('pt-BR', {month:'long', year:'numeric', timeZone:'UTC'});
   const fmtNumber = (value, decimals=2) => Number(value).toLocaleString('pt-BR', {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
   const fmtThousand = value => (Number(value)/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  let latestInvoices = [];
+  let selectedInvoiceMonth = null;
   let hasLoaded = false;
   let lastLoad = 0;
   let inFlight = false;
@@ -61,7 +63,22 @@
   #${ID} .ed-key-red{height:14px;width:21px;background:${RED};border-radius:3px}
   #${ID} .ed-svg-tooltip:focus{outline:none}
   #${ID} .ed-svg-tooltip:focus rect.ed-highlight{stroke:#373435;stroke-width:2;fill:#f0cc4b;fill-opacity:.12}
-  @media(max-width:650px){#${ID} .ed-control{padding:7px 8px}}
+  #${ID} .ed-pie-filter{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:12px 0 18px}
+  #${ID} .ed-pie-filter label{font-size:14px;font-weight:650;color:#373435}
+  #${ID} .ed-month-select{background:white;color:#373435;border:1px solid #b9bec5;border-radius:8px;padding:9px 13px;font:600 14px system-ui,sans-serif;min-width:190px}
+  #${ID} .ed-month-select:focus-visible{outline:3px solid #fecb29}
+  #${ID} .ed-pie-grid{display:grid;grid-template-columns:1fr;gap:22px}
+  #${ID} .ed-pie-card{border:1px solid #e1e3e6;border-radius:11px;background:#fff;overflow:hidden}
+  #${ID} .ed-pie-title{padding:17px 17px 5px;font-size:17px;font-weight:700;color:#373435}
+  #${ID} .ed-pie-viewport{overflow-x:auto;max-width:100%;scrollbar-color:#bbb #f4f4f4;scrollbar-width:thin}
+  #${ID} .ed-pie-viewport svg{display:block;width:100%;height:auto;min-width:770px;max-width:1150px;margin:0 auto;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  #${ID} .ed-pie-total{border-top:1px solid #eceef0;text-align:center;padding:16px 10px 19px;color:#373435;font-size:17px;font-weight:700}
+  #${ID} .ed-pie-total strong{font-size:23px;color:#23272e}
+  #${ID} .ed-pie-summary{margin-top:17px;padding:15px 19px;background:#f8f9fa;border:1px solid #e1e3e6;border-radius:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px 18px;align-items:center;color:#373435;font-size:15px}
+  #${ID} .ed-pie-summary strong{font-size:19px}
+  #${ID} .ed-pie-note{font-size:12px;color:#686b70;line-height:1.5;margin:11px 2px 0}
+  #${ID} .ed-pie-empty{padding:30px 18px;color:#8e2915;font-size:14px}
+  @media(max-width:650px){#${ID} .ed-control{padding:7px 8px}#${ID} .ed-pie-viewport svg{min-width:900px}#${ID} .ed-pie-total strong{font-size:19px}}
   `;
 
   function node(tag, className, text) {
@@ -376,6 +393,180 @@
     document.getElementById(ID).querySelector('[data-ed="error"]').hidden=true;
   }
 
+
+  // O mês usado é o mês de consumo (leitura), não a competência da fatura.
+  // Abatimentos são exibidos em módulo na pizza; sua natureza permanece negativa
+  // para fechar a conciliação financeira. Descrições idênticas são agrupadas.
+  function groupInvoiceItems(bills){
+    const positive=new Map(),negative=new Map();
+    let invoiceCents=0;
+    for(const bill of bills){
+      invoiceCents+=Math.round(Number(bill.valor_centavos)||0);
+      for(const item of bill.itens_fatura){
+        const cents=Number(item.valor_centavos);
+        if(!Number.isSafeInteger(cents)||cents===0)continue;
+        const label=String(item.descricao||'Item sem descrição').trim();
+        const target=cents>0?positive:negative;
+        target.set(label,(target.get(label)||0)+Math.abs(cents));
+      }
+    }
+    // Sempre somar os valores em centavos, evitando erros de ponto flutuante.
+    const totalOf=map=>[...map.values()].reduce((a,b)=>a+b,0);
+    const totalPos=totalOf(positive),totalNeg=totalOf(negative);
+    return {
+      positive:[...positive].map(([label,cents])=>({label,cents})),
+      negative:[...negative].map(([label,cents])=>({label,cents})),
+      totalPos,totalNeg,invoiceCents,
+      difference:totalPos-totalNeg-invoiceCents
+    };
+  }
+  function pieColor(index){
+    const colors=['#d5a700','#258b60','#cd5650','#2e7fa8','#8363a5','#d48646','#688b45','#a85c82','#5a8296','#aa7536','#6698a6','#936851'];
+    return colors[index%colors.length];
+  }
+  function arrangePieData(items){
+    // Fatias pequenas intercaladas às maiores, em vez de acumuladas em um
+    // único ponto do círculo, evitando a concentração de linhas de chamada.
+    const sorted=[...items].sort((a,b)=>b.cents-a.cents);
+    if(sorted.length<=3)return sorted;
+    const major=sorted.slice(0,Math.ceil(sorted.length/2));
+    const minor=sorted.slice(Math.ceil(sorted.length/2)).reverse();
+    const result=[];
+    for(let i=0;i<major.length;i++){
+      result.push(major[i]);
+      if(i<minor.length)result.push(minor[i]);
+    }
+    return result;
+  }
+  function pieSvg(items,kind){
+    const arranged=arrangePieData(items);
+    const total=arranged.reduce((sum,it)=>sum+it.cents,0);
+    const h=Math.max(700,Math.ceil(arranged.length/2)*48+96);
+    const cx=735,cy=h/2,r=207,W=1500;
+    const svg=svgNode('svg',{viewBox:`0 0 ${W} ${h}`,width:W,height:h,role:'img',
+      'aria-label':`Gráfico de pizza de ${kind==='costs'?'custos':'abatimentos'} com ${items.length} itens e total de ${fmtMoney(total)}. Cada fatia possui uma referência externa.`});
+    if(!total){svg.append(svgNode('text',{x:W/2,y:h/2,'text-anchor':'middle',fill:'#555','font-size':23},'Sem itens para este grupo.'));return svg;}
+    let angle=-Math.PI/2;
+    const segments=[];
+    for(let i=0;i<arranged.length;i++){
+      const item=arranged[i],sweep=(item.cents/total)*Math.PI*2;
+      const start=angle,end=angle+sweep,mid=(start+end)/2;
+      const x1=cx+r*Math.cos(start),y1=cy+r*Math.sin(start),x2=cx+r*Math.cos(end),y2=cy+r*Math.sin(end);
+      const large=sweep>Math.PI?1:0;
+      const d=`M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+      const color=pieColor(i);
+      const g=svgNode('g',{tabindex:0,role:'group','aria-label':`${item.label}: ${fmtMoney(item.cents)}`});
+      g.append(svgNode('path',{d,fill:color,stroke:'#fff','stroke-width':2}));
+      g.append(svgNode('title',{},`${item.label}: ${fmtMoney(item.cents)}`));
+      svg.append(g);
+      segments.push({item,mid,x:Math.cos(mid),y:Math.sin(mid),color});
+      angle=end;
+    }
+    const bySide={left:[],right:[]};
+    for(const s of segments)(s.x<0?bySide.left:bySide.right).push(s);
+    // Reposicionar os rótulos para uma coluna em cada lateral do círculo,
+    // respeitando espaçamento mínimo entre linhas, sem sobreposições.
+    const top=45,bottom=h-45,gap=44;
+    for(const [side,list] of Object.entries(bySide)){
+      list.sort((a,b)=>a.y-b.y);
+      // Espaçamento proporcional às posições originais, com correção de colisão.
+      const ideal=list.map(s=>cy+s.y*(r+75));
+      let yy=ideal.map((value,i)=>Math.max(top+i*gap,value));
+      for(let i=yy.length-1;i>=0;i--) yy[i]=Math.min(yy[i],bottom-(yy.length-1-i)*gap);
+      for(let i=1;i<yy.length;i++)yy[i]=Math.max(yy[i],yy[i-1]+gap);
+      list.forEach((s,i)=>{
+        const ex=cx+s.x*(r+18),ey=cy+s.y*(r+18);
+        const sx=cx+s.x*(r-5),sy=cy+s.y*(r-5);
+        const elbowX=side==='left'?440:1030, labelX=side==='left'?420:1053;
+        const ly=yy[i];
+        svg.append(svgNode('polyline',{points:`${sx},${sy} ${ex},${ey} ${elbowX},${ly}`,fill:'none',stroke:s.color,'stroke-width':1.8,'stroke-linejoin':'round'}));
+        svg.append(svgNode('circle',{cx:elbowX,cy:ly,r:3.3,fill:s.color}));
+        const rawLabel=s.item.label;
+        const displayLabel=rawLabel.length>37?rawLabel.slice(0,35)+'…':rawLabel;
+        const label=svgNode('text',{x:labelX,y:ly-6,'text-anchor':side==='left'?'end':'start',fill:'#34383f','font-size':16,'font-weight':550},displayLabel);
+        label.append(svgNode('title',{},rawLabel));svg.append(label);
+        svg.append(svgNode('text',{x:labelX,y:ly+14,'text-anchor':side==='left'?'end':'start',fill:'#555a63','font-size':15},fmtMoney(s.item.cents)));
+      });
+    }
+    return svg;
+  }
+  function updatePies(){
+    const select=document.querySelector(`#${ID} [data-ed="pie-month"]`);
+    const month=select?.value;
+    if(!month)return;
+    selectedInvoiceMonth=month;
+    const bills=latestInvoices.filter(b=>b.mes_consumo===month);
+    const data=groupInvoiceItems(bills);
+    for(const [name,items,cents,label] of [
+      ['costs',data.positive,data.totalPos,'Total de custos'],
+      ['discounts',data.negative,data.totalNeg,'Total de abatimentos']]){
+      const chart=document.querySelector(`#${ID} [data-ed="pie-${name}"]`);
+      const total=document.querySelector(`#${ID} [data-ed="pie-${name}-total"]`);
+      if(chart)chart.replaceChildren(pieSvg(items,name));
+      if(total){total.replaceChildren(document.createTextNode(`${label}: `),node('strong','',fmtMoney(cents)));}
+    }
+    const summary=document.querySelector(`#${ID} [data-ed="pie-balance"]`);
+    if(summary){
+      summary.replaceChildren(node('span','','Valor final da fatura'),node('strong','',fmtMoney(data.invoiceCents)));
+    }
+    const note=document.querySelector(`#${ID} [data-ed="pie-note"]`);
+    if(note){
+      const reconciled=bills.every(b=>b.conciliacao_itens_fatura?.estado==='conciliado');
+      note.textContent=`${fmtFullMonth(month)} · ${bills.length} fatura(s) · ${data.positive.length+data.negative.length} rubrica(s) distintas. `+
+        (data.difference===0 && reconciled?'Conciliação: diferença de R$ 0,00.':`Conciliação: diferença de ${fmtMoney(data.difference)}. Verifique os lançamentos.`)+
+        ' As fatias dos abatimentos utilizam o módulo de cada valor negativo; custos e abatimentos permanecem separados.';
+    }
+  }
+  function showPieMonths(json){
+    const select=document.querySelector(`#${ID} [data-ed="pie-month"]`);
+    if(!select)return;
+    const invoices=(Array.isArray(json?.faturas)?json.faturas:[]).filter(b=>
+      b && b.status==='ok' && !b.origem_removida && isValidMonth(b.mes_consumo) &&
+      Array.isArray(b.itens_fatura) && b.itens_fatura.length &&
+      b.valor_centavos!=null && Number.isFinite(Number(b.valor_centavos)));
+    latestInvoices=invoices;
+    const months=[...new Set(invoices.map(b=>b.mes_consumo))].sort().reverse();
+    const desired=months.includes(selectedInvoiceMonth)?selectedInvoiceMonth:months[0];
+    select.replaceChildren();
+    for(const key of months){
+      const option=node('option','',fmtFullMonth(key));option.value=key;
+      select.append(option);
+    }
+    if(!months.length){
+      const option=node('option','','Nenhuma fatura detalhada disponível');option.value='';select.append(option);
+      select.disabled=true;
+      const note=document.querySelector(`#${ID} [data-ed="pie-note"]`);
+      if(note)note.textContent='O arquivo ainda não contém itens_fatura; sincronize os dados Copel v1.9.';
+      return;
+    }
+    select.disabled=false;select.value=desired;
+    updatePies();
+  }
+  function addPieSection(parent){
+    const section=node('section','ed-subsection');section.dataset.ed='pie-section';
+    section.append(node('h3','','Composição financeira mensal da fatura'));
+    section.append(node('p','ed-lead','Selecione o mês de consumo para visualizar individualmente cada rubrica de custo e abatimento. Os dados são extraídos do demonstrativo da Copel.'));
+    const filter=node('div','ed-pie-filter');
+    const label=node('label','','Mês de consumo');label.htmlFor='ed-pie-month-select';
+    const select=node('select','ed-month-select');select.id='ed-pie-month-select';select.dataset.ed='pie-month';select.setAttribute('aria-label','Selecionar mês da composição financeira da fatura');
+    filter.append(label,select);section.append(filter);
+    select.addEventListener('change',updatePies);
+    const grid=node('div','ed-pie-grid');
+    for(const [name,title] of [['costs','Custos da fatura'],['discounts','Abatimentos e créditos']]){
+      const card=node('div','ed-pie-card');
+      card.append(node('div','ed-pie-title',title));
+      const viewport=node('div','ed-pie-viewport');viewport.dataset.ed=`pie-${name}`;
+      viewport.setAttribute('role','region');viewport.setAttribute('aria-label',`Gráfico de ${name==='costs'?'custos':'abatimentos'} com linhas de chamada`);
+      card.append(viewport);
+      const total=node('div','ed-pie-total','Aguardando dados...');total.dataset.ed=`pie-${name}-total`;card.append(total);
+      grid.append(card);
+    }
+    section.append(grid);
+    const summary=node('div','ed-pie-summary','Aguardando dados...');summary.dataset.ed='pie-balance';section.append(summary);
+    const note=node('p','ed-pie-note','Aguardando atualização do arquivo energia.json.');note.dataset.ed='pie-note';section.append(note);
+    parent.append(section);
+  }
+
   function showError(message) {
     const el=document.querySelector(`#${ID} [data-ed="error"]`);
     if(!el)return;
@@ -394,6 +585,7 @@
       const data=aggregate(json);
       if(!data)throw new Error('Não foram encontradas faturas validadas com valor e mês de consumo.');
       show(data);
+      showPieMonths(json);
       hasLoaded=true;
       lastLoad=Date.now();
     } catch(e) {
@@ -434,7 +626,7 @@
     const panel=document.getElementById('energy');
     if(!panel || document.getElementById(ID))return;
     const style=node('style');style.textContent=css;document.head.append(style);
-    const section=node('section');section.id=ID;section.dataset.version='1.2';
+    const section=node('section');section.id=ID;section.dataset.version='1.3';
     const heading=node('h3','','Valor mensal das faturas de energia elétrica');section.append(heading);
     const subtitle=node('p','ed-lead','Exibindo as 60 competências mais recentes disponíveis.');subtitle.dataset.ed='subtitle';section.append(subtitle);
     const legend=node('div','ed-legend');
@@ -462,6 +654,7 @@
     addMetricSection(section,'consumption','Consumo mensal de energia elétrica — ponta e fora de ponta',[
       ['ed-key-green','Consumo na ponta (kWh)'],['ed-key-red','Consumo fora de ponta (kWh)']
     ]);
+    addPieSection(section);
     const err=node('p','ed-error');err.dataset.ed='error';err.hidden=true;section.append(err);
     const before=panel.querySelector('.en-filters') || panel.querySelector('.section');
     if(before)panel.insertBefore(section,before);else panel.append(section);

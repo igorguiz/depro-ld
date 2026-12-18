@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "fonte": "https://igorguiz.github.io/gestao-contratos-utfpr/data/resumo.json",
-  "fonte_atualizada_em": "2026-12-17T16:43:36.657245+00:00",
-  "importado_em": "2026-12-17T17:58:31+00:00",
+  "fonte_atualizada_em": "2026-12-18T16:23:22.409912+00:00",
+  "importado_em": "2026-12-18T17:46:17+00:00",
   "metodologia": "Valores brutos pagos, com retenções; conciliados no PWA anterior CGU+SEI",
   "notas": [
     {

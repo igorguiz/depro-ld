@@ -1,10 +1,13 @@
 {
   "arquivos_localizados": 64,
-  "estado": "erro",
+  "estado": "sucesso",
   "faturas_conferencia": 0,
+  "faturas_duplicadas": 0,
+  "faturas_parciais": 36,
   "faturas_processadas": 97,
-  "mensagem": "Sem acesso WebDAV: Falha de rede ao consultar a Nuvem UTFPR",
+  "mensagem": "Consulta WebDAV concluída",
   "novos_ou_alterados": 0,
-  "ultima_sincronizacao": "2026-12-21T05:48:05Z",
-  "ultima_tentativa": "2026-12-22T00:42:40Z"
+  "origens_removidas": 24,
+  "ultima_sincronizacao": "2026-12-22T14:11:33Z",
+  "ultima_tentativa": "2026-12-22T14:11:33Z"
 }
